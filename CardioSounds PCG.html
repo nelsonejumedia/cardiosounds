@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CardioSounds PCG</title><style>
+:root{--bg:#f5f8fb;--card:#fff;--ink:#0b2545;--mut:#5a6b7d;--line:#dce6ee;--teal:#0e9aa7;--navy:#0b2545;--ok:#168a52;--bad:#c93c3c;--sh:0 1px 3px rgba(11,37,69,.1),0 4px 14px rgba(11,37,69,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1621;--card:#142130;--ink:#e6eef6;--mut:#9fb0c1;--line:#26384b;--teal:#2cc3d0;--navy:#1d3a5f;--ok:#3cc183;--bad:#ef6b6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1621;--card:#142130;--ink:#e6eef6;--mut:#9fb0c1;--line:#26384b;--teal:#2cc3d0;--navy:#1d3a5f;--ok:#3cc183;--bad:#ef6b6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-size:18px}.logo span{color:var(--teal)}nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:8px 12px;border-radius:8px;color:var(--mut);text-decoration:none;white-space:nowrap}nav a.on{background:var(--navy);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:20px}h1{font-size:24px;margin:0 0 6px}h3{margin:0 0 8px}.lead{color:var(--teal);font-weight:600;margin:0 0 16px}.m,small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh);margin:12px 0;display:block;color:inherit;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid .card{margin:0}
+button.card{text-align:left;font:inherit;cursor:pointer}button.card:hover,a.card:hover{border-color:var(--teal)}
+.chest{width:100%;max-width:120px;display:block;margin:0 auto 8px}
+.b{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}.b.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.b:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.c{justify-content:center}
+.big{width:96px;height:96px;border-radius:50%;border:6px solid var(--line);background:var(--bad);color:#fff;font:600 15px inherit;cursor:pointer}.big:disabled{opacity:.4}
+canvas{width:100%;height:160px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.pill{padding:3px 12px;border-radius:99px;background:var(--line);font-size:13px;font-weight:600}.pill.rec{background:var(--bad);color:#fff}.pill.pause{background:#d9a21b;color:#000}
+.tm{font:600 22px ui-monospace,monospace}.meter{flex:1;min-width:120px;height:10px;background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--teal)}
+.err{color:var(--bad);margin:6px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.tile b{display:block;font-size:22px}.tile span{color:var(--mut);font-size:13px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:600}
+.pl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pl input[type=range]{flex:1;min-width:120px;padding:0}.pl label{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.sc{overflow-x:auto}.act{white-space:nowrap}.act .b{padding:5px 10px;margin:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.opt b{color:var(--teal);margin-right:8px}.opt:hover:not(:disabled){border-color:var(--teal)}.opt.pick{border-color:var(--teal);background:rgba(14,154,167,.12)}.opt.ok{border-color:var(--ok);background:rgba(22,138,82,.15)}.opt.no{border-color:var(--bad);background:rgba(201,60,60,.13)}
+.fb{padding:12px;border-radius:10px;margin-top:10px;border:1px solid var(--line)}.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}.star{color:#e0a800;font-size:30px;display:inline-block;animation:pop .7s ease}@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--teal)}.qt{font-size:18px;font-weight:600}
+.dot{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:2px}.dot.done{background:rgba(14,154,167,.2)}.dot.cur{border:2px solid var(--teal)}
+.lv{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}.lv.on{background:var(--navy);color:#fff}.lv:disabled{opacity:.5;cursor:not-allowed}
+summary{cursor:pointer;font-weight:600}footer{max-width:1000px;margin:0 auto;padding:10px 20px 30px;color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;display:none;max-width:90%}
+</style></head><body>
+<header class="hd"><b class="logo">Cardio<span>Sounds</span> PCG</b><nav id="nav"><a href="#dashboard" data-n="dashboard">Dashboard</a><a href="#study" data-n="study">Study</a><a href="#examine" data-n="examine">Examine</a><a href="#quiz" data-n="quiz">Quiz</a><a href="#recordings" data-n="recordings">My Recordings</a><a href="#progress" data-n="progress">Progress</a></nav></header>
+<main id="app"></main>
+<footer>CardioSounds PCG is for education and research only, not for independent medical diagnosis. Microphone recordings are not clinical-grade phonocardiograms.</footer>
+<div id="toast"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),app=$("#app");let cleanup=()=>{};const players=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clock=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
+const cs=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tiles=a=>a.map(([k,v])=>`<div class="tile"><b>${v}</b><span>${k}</span></div>`).join("");
+let tt;const toast=m=>{if(!m)return;const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",4500)};
+/* storage */
+let dbp;const db=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open("cardiosounds",1);r.onupgradeneeded=()=>{r.result.createObjectStore("rec",{keyPath:"id"});r.result.createObjectStore("sample",{keyPath:"id"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const tx=async(st,m,fn)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction(st,m),q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+const all=st=>tx(st,"readonly",s=>s.getAll()),put=(st,v)=>tx(st,"readwrite",s=>s.put(v)),del=(st,id)=>tx(st,"readwrite",s=>s.delete(id));
+let S={stars:0,att:0,cor:0,streak:0,best:0,sessions:0,quizzes:[],acts:[],byc:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("csp")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("csp",JSON.stringify(S))}catch(e){}};
+const act=t=>{S.acts.unshift({t,d:Date.now()});S.acts=S.acts.slice(0,8);save()};
+/* data */
+const AREAS=[
+{k:"Aortic",n:"Aortic Area",loc:"2nd right intercostal space, right sternal border",d:"Best for aortic valve sounds, S2 and the murmur of aortic stenosis.",x:42,y:30},
+{k:"Pulmonic",n:"Pulmonic Area",loc:"2nd left intercostal space, left sternal border",d:"Best for pulmonary valve sounds and splitting of S2.",x:58,y:30},
+{k:"ErbsPoint",n:"Erb’s Point",loc:"3rd left intercostal space, left sternal border",d:"S1 and S2 are heard about equally; useful for aortic regurgitation.",x:58,y:39},
+{k:"Tricuspid",n:"Tricuspid Area",loc:"4th to 5th left intercostal space, left lower sternal border",d:"Best for tricuspid valve sounds and right-sided S3 and S4.",x:56,y:49},
+{k:"Mitral",n:"Mitral Area",loc:"5th left intercostal space, midclavicular line (apex)",d:"Best for S1, S3, S4 and mitral murmurs.",x:68,y:57}];
+const chest=a=>`<svg viewBox="0 0 100 100" class="chest" role="img" aria-label="Chest wall"><path d="M28 8Q50 14 72 8L88 22L84 92H16L12 22Z" fill="none" stroke="var(--mut)" stroke-width="1.5"/><path d="M50 14V80" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/>${AREAS.map(r=>`<circle cx="${r.x}" cy="${r.y}" r="${r===a?5:2}" fill="${r===a?"var(--teal)":"var(--line)"}"/>`).join("")}</svg>`;
+const CLS={"Normal S1 and S2":"Two short sounds per cycle: S1 (mitral and tricuspid closure) starts systole and S2 (aortic and pulmonary closure) starts diastole. Diastole is longer than systole at normal rates.",
+"S3 heart sound":"Low-pitched sound early in diastole from rapid ventricular filling, best heard with the bell. Can be normal in the young, pathological in older adults (volume overload, heart failure).",
+"S4 heart sound":"Low-pitched sound late in diastole, just before S1, from atrial contraction against a stiff ventricle. Absent in atrial fibrillation.",
+"Split S2":"S2 separates into aortic (A2) then pulmonary (P2) components. Physiological splitting widens on inspiration; fixed splitting suggests atrial septal defect.",
+"Systolic ejection murmur (flow)":"Soft, short, mid-systolic murmur from increased flow across a normal valve (children, fever, pregnancy), with a normal S2.",
+"Aortic stenosis murmur":"Harsh crescendo-decrescendo systolic ejection murmur at the right 2nd intercostal space, radiating to the carotids.",
+"Mitral regurgitation murmur":"Holosystolic blowing murmur at the apex, radiating to the axilla.",
+"Mitral stenosis murmur":"Low-pitched mid-diastolic rumble at the apex, often after an opening snap, best heard with the bell.",
+"Aortic regurgitation murmur":"High-pitched early diastolic decrescendo blowing murmur at the left sternal border, best heard sitting forward in expiration."};
+const ALL=Object.keys(CLS),N=ALL[0],L=ALL;
+const LV=[{n:"Normal heart sounds",d:"Beginner",c:ALL.slice(0,1),need:0},{n:"Additional heart sounds",d:"Intermediate",c:ALL.slice(0,3),need:5},{n:"Heart sound abnormalities",d:"Intermediate",c:ALL.slice(0,4),need:12},{n:"Cardiac murmurs",d:"Advanced",c:ALL.slice(0,7),need:20},{n:"Advanced identification",d:"Advanced",c:ALL,need:30}];
+const BANK=[
+["Physiology","Which heart sound is primarily produced by closure of the mitral and tricuspid valves?","S1","S2","S3","S4","S1 marks the start of ventricular systole when the atrioventricular valves close."],
+["Physiology","The second heart sound (S2) is produced by closure of which valves?","Aortic and pulmonary valves","Mitral and tricuspid valves","Mitral and aortic valves","Tricuspid and pulmonary valves","S2 is closure of the semilunar valves and marks the end of systole."],
+["Physiology","Which heart sound is associated with rapid passive ventricular filling in early diastole?","S3","S1","S2","S4","S3 occurs just after S2 as blood rushes into the ventricle."],
+["Physiology","The fourth heart sound (S4) is associated with:","Atrial contraction against a relatively stiff ventricle","Rapid ventricular filling","Closure of the semilunar valves","Closure of the atrioventricular valves","S4 occurs late in diastole, just before S1."],
+["Areas","Which auscultation area best corresponds to the mitral valve?","Fifth left intercostal space, midclavicular line","Second right intercostal space","Second left intercostal space","Left lower sternal border","The mitral area is at the cardiac apex."],
+["Areas","The aortic area is located at the:","Second right intercostal space, right sternal border","Second left intercostal space, left sternal border","Third left intercostal space","Fifth left intercostal space, midclavicular line","Aortic valve sounds radiate to the right upper sternal border."],
+["Areas","The pulmonic area is located at the:","Second left intercostal space, left sternal border","Second right intercostal space, right sternal border","Left lower sternal border","Fifth left intercostal space, midclavicular line","This is the best site to assess splitting of S2."],
+["Areas","The tricuspid area is best located at the:","Left lower sternal border","Second right intercostal space","Second left intercostal space","Fifth left intercostal space, midclavicular line","It lies over the right ventricle near the 4th to 5th left intercostal space."],
+["Areas","Erb’s point is found at the:","Third left intercostal space, left sternal border","Second right intercostal space","Fifth left midclavicular line","Right lower sternal border","Both S1 and S2 are heard well here."],
+["Physiology","S1 marks the beginning of which phase of the cardiac cycle?","Ventricular systole","Ventricular diastole","Isovolumetric relaxation","Rapid ventricular filling","AV valve closure begins isovolumetric contraction."],
+["Physiology","At a normal resting heart rate, which phase of the cardiac cycle is longer?","Diastole","Systole","They are equal","It alternates with each breath","Diastole shortens more than systole as heart rate rises."],
+["Splitting","Physiological splitting of S2 is most evident during:","Inspiration","Expiration","Breath holding after expiration","It is unaffected by breathing","Inspiration increases right heart filling and delays P2."],
+["Splitting","Fixed splitting of S2 that does not vary with respiration is characteristic of:","Atrial septal defect","Aortic stenosis","Mitral regurgitation","Normal young adults","Equalised right and left volumes remove the respiratory variation."],
+["Splitting","Paradoxical (reversed) splitting of S2 can occur in:","Left bundle branch block","Atrial septal defect","Right bundle branch block","Normal expiration","Delayed A2 makes P2 come first, so the split narrows on inspiration."],
+["Clinical","An S3 in an older adult is most suggestive of:","Ventricular volume overload such as heart failure","Normal ageing","Atrial fibrillation","Mitral stenosis","S3 can be physiological in children and young adults."],
+["Clinical","An S4 is typically absent in:","Atrial fibrillation","Left ventricular hypertrophy","Hypertensive heart disease","Ischaemic heart disease","S4 needs effective atrial contraction."],
+["Murmurs","Which murmur is a crescendo-decrescendo systolic ejection murmur radiating to the carotids?","Aortic stenosis","Mitral regurgitation","Mitral stenosis","Aortic regurgitation","Turbulent flow across a narrowed aortic valve."],
+["Murmurs","A holosystolic apical murmur radiating to the axilla suggests:","Mitral regurgitation","Aortic stenosis","Aortic regurgitation","Mitral stenosis","Blood leaks back into the left atrium throughout systole."],
+["Murmurs","A low-pitched mid-diastolic rumble with an opening snap suggests:","Mitral stenosis","Aortic regurgitation","Mitral regurgitation","Aortic stenosis","Best heard at the apex with the bell."],
+["Murmurs","An early diastolic decrescendo murmur at the left sternal border suggests:","Aortic regurgitation","Mitral stenosis","Aortic stenosis","Mitral regurgitation","Blood leaks back into the left ventricle in diastole."],
+["Technique","Which stethoscope part is best for low-pitched sounds such as S3, S4 and the mitral stenosis rumble?","Bell with light pressure","Diaphragm with firm pressure","Diaphragm with light pressure","Bell with firm pressure","Firm pressure on the bell stretches the skin into a diaphragm."],
+["Murmurs","How does a murmur differ from a heart sound?","It is a longer sound caused by turbulent blood flow","It is caused by valve closure","It always occurs in diastole","It is always louder than S1","Heart sounds are brief; murmurs come from turbulent flow."],
+["Clinical","A gallop rhythm describes:","An added S3 or S4, often with tachycardia","A fixed split S2","A holosystolic murmur only","Absence of S1","The added sound gives a three-beat cadence."],
+["Physiology","Which heart sound is typically louder at the apex than at the base?","S1","S2","Both are equal everywhere","Neither is heard at the apex","S2 is louder at the base, S1 at the apex."]];
+/* helpers */
+function wav(b){const n=b.length,ch=b.numberOfChannels,o=new DataView(new ArrayBuffer(44+n*2)),w=(p,s)=>[...s].forEach((c,i)=>o.setUint8(p+i,c.charCodeAt(0)));w(0,"RIFF");o.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,b.sampleRate,true);o.setUint32(28,b.sampleRate*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);w(36,"data");o.setUint32(40,n*2,true);const d=[];for(let c=0;c<ch;c++)d.push(b.getChannelData(c));for(let i=0;i<n;i++){let s=0;for(let c=0;c<ch;c++)s+=d[c][i];s=Math.max(-1,Math.min(1,s/ch));o.setInt16(44+i*2,s<0?s*32768:s*32767,true)}return new Blob([o],{type:"audio/wav"})}
+async function zip(name,blob){const d=new Uint8Array(await blob.arrayBuffer()),n=new TextEncoder().encode(name),T=[];let c,crc=-1;for(let i=0;i<256;i++){c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[i]=c}for(const b of d)crc=T[(crc^b)&255]^(crc>>>8);crc=(crc^-1)>>>0;
+const A=new DataView(new ArrayBuffer(30)),C=new DataView(new ArrayBuffer(46)),E=new DataView(new ArrayBuffer(22));
+A.setUint32(0,0x04034b50,true);A.setUint16(4,20,true);A.setUint32(14,crc,true);A.setUint32(18,d.length,true);A.setUint32(22,d.length,true);A.setUint16(26,n.length,true);
+C.setUint32(0,0x02014b50,true);C.setUint16(4,20,true);C.setUint16(6,20,true);C.setUint32(16,crc,true);C.setUint32(20,d.length,true);C.setUint32(24,d.length,true);C.setUint16(28,n.length,true);
+E.setUint32(0,0x06054b50,true);E.setUint16(8,1,true);E.setUint16(10,1,true);E.setUint32(12,46+n.length,true);E.setUint32(16,30+n.length+d.length,true);
+return new Blob([A,n,d,C,n,E],{type:"application/zip"})}
+async function dl(r){const D=new Date(r.created),p=n=>String(n).padStart(2,"0"),base=`PCG_${r.area}_${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}_${p(D.getHours())}${p(D.getMinutes())}`;
+try{const d=await claude.use("downloads");if(!d)throw{code:"none"};await d.save({filename:base+".zip",data:await zip(base+"."+r.ext.toLowerCase(),r.blob)});toast("Saved "+base+".zip (contains the "+r.ext+" file)")}catch(e){toast(e&&e.code=="declined"?"":"Download is not available in this view. Open the page in claude.ai to save files.")}}
+function player(box,url,speed){const a=new Audio(url);box.innerHTML=`<div class="pl"><button class="b" data-a="p">Play</button><button class="b g" data-a="r">Replay</button><button class="b g" data-a="s">Stop</button><input type="range" min="0" max="1000" value="0" data-a="k" aria-label="Position"><span data-a="t">00:00</span><label>Vol <input type="range" min="0" max="1" step=".05" value="1" data-a="v"></label>${speed?`<label>Speed <select data-a="x">${[1,.75,.5,.25].map(x=>`<option value="${x}">${x}x</option>`).join("")}</select></label>`:""}</div>`;
+const q=x=>box.querySelector(`[data-a=${x}]`),T=()=>q("t").textContent=clock(a.currentTime)+" / "+clock(isFinite(a.duration)?a.duration:0);
+a.ontimeupdate=()=>{if(a.duration)q("k").value=a.currentTime/a.duration*1000;T()};a.onloadedmetadata=T;a.onplay=()=>q("p").textContent="Pause";a.onpause=a.onended=()=>q("p").textContent="Play";
+q("p").onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();q("r").onclick=()=>{a.currentTime=0;a.play().catch(()=>{})};q("s").onclick=()=>{a.pause();a.currentTime=0};
+q("k").oninput=e=>{if(a.duration)a.currentTime=e.target.value/1000*a.duration};q("v").oninput=e=>a.volume=+e.target.value;const x=q("x");if(x)x.onchange=()=>a.playbackRate=+x.value;players.push(a);return a}
+/* dashboard */
+async function dash(){const R=await all("rec"),qb=S.quizzes.length?Math.max(...S.quizzes.map(x=>x.p))+"% best":"None yet";
+app.innerHTML=`<h1>Welcome to CardioSounds PCG</h1><p class="lead">Record, study, identify and test your knowledge of heart sounds.</p><div class="tiles">${tiles([["Recordings",R.length],["Study sessions",S.sessions],["Stars","★ "+S.stars],["Quiz performance",qb]])}</div>
+<div class="grid" style="margin-top:12px">${[["study","Study","Record heart sounds at five auscultation areas."],["examine","Examine","Listen, identify and earn stars."],["quiz","Quiz","Multiple-choice questions on cardiac physiology."]].map(([h,t,d])=>`<a class="card" href="#${h}"><h3>${t}</h3><span class="m">${d}</span></a>`).join("")}</div>
+<div class="card"><h3>Recent activity</h3>${S.acts.length?S.acts.map(a=>`<div>${esc(a.t)} <small>${new Date(a.d).toLocaleString()}</small></div>`).join(""):'<span class="m">Nothing yet. Start with Study, Examine or Quiz.</span>'}</div>
+<p class="m">Recordings are stored locally in this browser (IndexedDB) on this device. Nothing is uploaded.</p>`}
+/* study */
+let area=null;
+function study(){cleanup();
+if(!area){app.innerHTML=`<h1>Where would you like to record heart sounds?</h1><p class="m">Choose an auscultation area. The patient’s right is on the left of each illustration.</p><div class="grid">${AREAS.map((r,i)=>`<button class="card sel" data-i="${i}">${chest(r)}<h3>${r.n}</h3><b>${r.loc}</b><p class="m">${r.d}</p></button>`).join("")}</div>`;
+app.querySelectorAll(".sel").forEach(b=>b.onclick=()=>{area=AREAS[b.dataset.i];study()});return}
+app.innerHTML=`<div class="row"><h1>Study: ${area.n}</h1><button class="b g" id="chg">Change area</button></div><p class="m">${area.loc}</p>
+<div class="card"><canvas id="cv" width="900" height="160"></canvas><div class="row"><span id="st" class="pill">Idle</span><span id="tm" class="tm">00:00</span><div class="meter"><i id="lv"></i></div></div>
+<label>Input device <select id="dev"><option value="">Default microphone</option></select></label>
+<div class="row c"><button class="big" id="big">Record</button><button class="b" id="pa" disabled>Pause</button><button class="b" id="re" disabled>Resume</button><button class="b g" id="sp" disabled>Stop</button></div><p id="er" class="err"></p></div><div id="sv"></div>
+<p class="m">A phone or laptop microphone is fine for study. For better signal, use a digital stethoscope that appears as an audio input. Processing such as echo cancellation is switched off to preserve low-frequency sound.</p>`;
+const q=id=>$("#"+id);let stream,ctx,mr,chunks=[],raf,acc=0,t0=0,state="idle",an,mime="";
+const setS=(s,t)=>{state=s;q("st").textContent=t;q("st").className="pill "+s;q("big").disabled=s!="idle";q("pa").disabled=s!="rec";q("re").disabled=s!="pause";q("sp").disabled=!(s=="rec"||s=="pause")};
+const el=()=>acc+(state=="rec"?Date.now()-t0:0);
+const release=()=>{cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close().catch(()=>{});stream=ctx=null};
+cleanup=()=>{try{mr&&mr.state!="inactive"&&(mr.onstop=null,mr.stop())}catch(e){}release()};
+$("#chg").onclick=()=>{cleanup();area=null;study()};
+async function devs(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind=="audioinput"&&x.deviceId&&x.deviceId!="default"),c=q("dev").value;q("dev").innerHTML=`<option value="">Default microphone</option>`+d.map((x,i)=>`<option value="${esc(x.deviceId)}">${esc(x.label||"Input "+(i+1))}</option>`).join("");q("dev").value=c}catch(e){}}
+devs();
+const fail=e=>{release();setS("idle","Idle");q("er").textContent=({NotAllowedError:"Microphone permission was denied. Allow access in your browser settings (if this page is embedded, open it in its own tab) and try again.",SecurityError:"Microphone access is blocked here. Open the page in its own tab and try again.",NotFoundError:"No microphone was found. Connect an input device and try again.",NotReadableError:"The microphone is in use by another application.",OverconstrainedError:"The selected input is unavailable. Choose another device.",Unsupported:"This browser cannot record audio (MediaRecorder unavailable). Try a current Chrome, Edge, Firefox or Safari."})[e.name]||"Recording error: "+(e.message||e.name)};
+function draw(){const c=q("cv");if(!c||!an)return;const g=c.getContext("2d"),W=c.width,H=c.height,d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);g.clearRect(0,0,W,H);g.strokeStyle=cs("--line");g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();g.strokeStyle=cs("--teal");g.lineWidth=2;g.beginPath();let r=0;for(let i=0;i<d.length;i++){const v=(d[i]-128)/128;r+=v*v;const x=i/d.length*W,y=H/2+v*H/2*.95;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();q("lv").style.width=Math.min(100,Math.sqrt(r/d.length)*300)+"%";q("tm").textContent=clock(el()/1000);raf=requestAnimationFrame(draw)}
+q("big").onclick=async()=>{q("er").textContent="";q("sv").innerHTML="";
+try{if(!navigator.mediaDevices||!window.MediaRecorder)throw{name:"Unsupported"};const d=q("dev").value;
+stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:d?{exact:d}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});devs();
+ctx=new(window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(stream).connect(an);
+mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=finish;mr.start(250);acc=0;t0=Date.now();setS("rec","Recording");draw()}catch(e){fail(e)}};
+q("pa").onclick=()=>{mr.pause();acc+=Date.now()-t0;setS("pause","Paused")};
+q("re").onclick=()=>{mr.resume();t0=Date.now();setS("rec","Recording")};
+q("sp").onclick=()=>{if(state=="rec")acc+=Date.now()-t0;setS("proc","Processing");mr.stop()};
+async function finish(){release();const type=mr.mimeType||mime||"audio/webm",raw=new Blob(chunks,{type});let blob=raw,ext=type.split(";")[0].split("/")[1].toUpperCase(),dur=acc/1000;
+try{const c=new(window.AudioContext||window.webkitAudioContext)(),buf=await c.decodeAudioData(await raw.arrayBuffer());c.close();blob=wav(buf);ext="WAV";dur=buf.duration}catch(e){q("er").textContent="WAV conversion failed in this browser; the original "+ext+" will be saved."}
+setS("idle","Stopped");S.sessions++;save();const url=URL.createObjectURL(blob);
+q("sv").innerHTML=`<div class="card"><h3>Review and save</h3><div id="pb"></div><div class="form"><label>Recording name<input id="nm" value="${esc(area.n)} recording"></label><label>Notes (optional)<textarea id="nt" rows="2"></textarea></label><p class="m">${area.n} · ${new Date().toLocaleString()} · ${clock(dur)} · ${ext} · mono mixdown</p><div class="row"><button class="b" id="s2">Save to My Recordings</button><button class="b g" id="ds">Discard</button></div></div></div>`;
+player(q("pb"),url,true);
+q("s2").onclick=async()=>{try{const nm=q("nm").value.trim()||area.n+" recording";await put("rec",{id:uid(),name:nm,area:area.k,areaName:area.n,created:Date.now(),dur,ext,notes:q("nt").value,blob});act("Saved recording: "+nm);q("sv").innerHTML=`<div class="card">Saved on this device. <a href="#recordings">Open My Recordings</a></div>`}catch(e){q("er").textContent="Could not save: "+(e.message||e)}};
+q("ds").onclick=()=>{players.forEach(p=>p.pause());q("sv").innerHTML=""}}}
+/* recordings */
+async function recs(){let R0=(await all("rec")).sort((a,b)=>b.created-a.created),f="",s="",ed=null,pl=null,cf=null;
+app.innerHTML=`<h1>My Recordings</h1><p class="m">Stored locally in this browser (IndexedDB). Nothing is uploaded and no account is needed. Clearing site data deletes them, so download anything you want to keep. Downloads are provided as a ZIP containing the audio file.</p><div class="row"><input id="se" placeholder="Search by name or notes"><select id="fl"><option value="">All areas</option>${AREAS.map(a=>`<option value="${a.k}">${a.n}</option>`).join("")}</select></div><div id="tb"></div>`;
+const tb=()=>{players.splice(0).forEach(p=>p.pause());const R=R0.filter(r=>(!f||r.area==f)&&(!s||(r.name+" "+r.notes).toLowerCase().includes(s)));
+$("#tb").innerHTML=R.length?`<div class="sc card"><table><tr><th>Title</th><th>Area</th><th>Date</th><th>Length</th><th>Format</th><th></th></tr>${R.map(r=>`<tr><td>${ed==r.id?`<input id="rn" value="${esc(r.name)}"> <button class="b" data-x="rs" data-i="${r.id}">Save</button>`:esc(r.name)+(r.notes?`<br><small>${esc(r.notes)}</small>`:"")}</td><td>${esc(r.areaName)}</td><td>${new Date(r.created).toLocaleString()}</td><td>${clock(r.dur)}</td><td>${r.ext}</td><td class="act"><button class="b g" data-x="pl" data-i="${r.id}">${pl==r.id?"Hide":"Play"}</button><button class="b g" data-x="rn" data-i="${r.id}">Rename</button><button class="b g" data-x="dl" data-i="${r.id}">Download</button><button class="b g" data-x="de" data-i="${r.id}">${cf==r.id?"Confirm delete":"Delete"}</button></td></tr>${pl==r.id?`<tr><td colspan="6"><div id="pp"></div></td></tr>`:""}`).join("")}</table></div>`:`<div class="card m">${R0.length?"No recordings match.":"No recordings yet. Record one in Study mode."}</div>`;
+const r=R0.find(x=>x.id==pl);if(r&&$("#pp"))player($("#pp"),URL.createObjectURL(r.blob),true)};
+$("#se").oninput=e=>{s=e.target.value.toLowerCase();tb()};$("#fl").onchange=e=>{f=e.target.value;tb()};
+$("#tb").onclick=async e=>{const b=e.target.closest("[data-x]");if(!b)return;const id=b.dataset.i,r=R0.find(x=>x.id==id),x=b.dataset.x;
+if(x=="pl")pl=pl==id?null:id;else if(x=="rn")ed=id;else if(x=="rs"){r.name=$("#rn").value.trim()||r.name;await put("rec",r);ed=null}else if(x=="dl")return dl(r);
+else if(x=="de"){if(cf!=id)cf=id;else{await del("rec",id);R0=R0.filter(y=>y.id!=id);cf=null}}tb()};tb()}
+/* examine */
+let E={lv:0,cur:null,ans:false,last:null};
+async function exam(){let SM=await all("sample");
+app.innerHTML=`<h1>Examine</h1><p class="lead">Listen. Identify. Master the Heart Sounds.</p><div class="tiles" id="ti"></div><div class="row" id="lvs"></div><div id="qa" class="card"></div><details class="card"><summary>Import labelled heart sound samples</summary><div id="imp"></div></details>`;
+const stats=()=>$("#ti").innerHTML=tiles([["Attempted",S.att],["Correct",S.cor],["Incorrect",S.att-S.cor],["Accuracy",(S.att?Math.round(S.cor/S.att*100):0)+"%"],["Stars","★ "+S.stars],["Streak",S.streak]]);
+const lv=()=>{$("#lvs").innerHTML=LV.map((l,i)=>`<button class="lv ${i==E.lv?"on":""}" data-i="${i}" ${S.stars<l.need?"disabled":""}>Level ${i+1}: ${l.n} (${l.d})${S.stars<l.need?" · needs "+l.need+" stars":""}</button>`).join("");$("#lvs").querySelectorAll("button").forEach(b=>b.onclick=()=>{E.lv=+b.dataset.i;lv();nq()})};
+const nq=()=>{E.ans=false;const set=LV[E.lv].c,pool=SM.filter(s=>set.includes(s.cls)),qa=$("#qa");players.splice(0).forEach(p=>p.pause());
+if(!pool.length){E.cur=null;qa.innerHTML=`<p><b>No samples for this level yet.</b></p><p class="m">This app does not bundle clinical audio. Import properly licensed, labelled recordings below and they will appear here. Classes needed for this level: ${set.join(", ")}.</p>`;return}
+let c;do{c=pool[Math.random()*pool.length|0]}while(pool.length>1&&c.id==E.last);E.last=c.id;E.cur=c;
+const oth=shuf(set.filter(x=>x!=c.cls)),fill=shuf(ALL.filter(x=>x!=c.cls&&!oth.includes(x))),opts=shuf([c.cls,...oth.concat(fill).slice(0,3)]);
+qa.innerHTML=`<h3>What heart sound are you listening to?</h3><div id="pb"></div>${opts.map((o,i)=>`<button class="opt" data-o="${esc(o)}"><b>${"ABCD"[i]}</b>${esc(o)}</button>`).join("")}<div id="fb"></div>`;
+player($("#pb"),URL.createObjectURL(c.blob),false);qa.querySelectorAll(".opt").forEach(b=>b.onclick=()=>ans(b))};
+const ans=b=>{if(E.ans)return;E.ans=true;const c=E.cur,ok=b.dataset.o==c.cls,bc=S.byc[c.cls]||(S.byc[c.cls]=[0,0]);S.att++;bc[1]++;
+if(ok){S.cor++;S.stars++;S.streak++;S.best=Math.max(S.best,S.streak);bc[0]++}else S.streak=0;save();
+document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o==c.cls)x.classList.add("ok");else if(x==b)x.classList.add("no")});
+$("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?`<span class="star">★</span> Correct! You identified ${esc(c.cls)}.`:`Incorrect. The correct answer is ${esc(c.cls)}.`}<p>${esc(c.expl||CLS[c.cls])}</p>${ok?"":`<p class="m">Your choice, ${esc(b.dataset.o)}: ${esc(CLS[b.dataset.o])}</p>`}<small>Source: ${esc(c.src)}</small>${ok&&LV.some(l=>l.need==S.stars)?"<p><b>New level unlocked!</b></p>":""}<br><button class="b" id="nx">Next sound</button></div>`;
+$("#nx").onclick=nq;stats();lv()};
+const imp=()=>{$("#imp").innerHTML=`<p class="m">Only import recordings you are licensed to use. Each needs a classification and a source or licence note.</p><div class="form"><label>Classification<select id="ic">${ALL.map(a=>`<option>${a}</option>`).join("")}</select></label><label>Source and licence<input id="is" placeholder="e.g. repository name, CC BY 4.0"></label><label>Explanation (optional)<input id="ie"></label><input type="file" id="fi" accept="audio/*" multiple></div><ul>${SM.map(s=>`<li>${esc(s.cls)}: ${esc(s.name)} <button class="b g" data-d="${s.id}">Remove</button></li>`).join("")}</ul>`;
+$("#fi").onchange=async e=>{const src=$("#is").value.trim();if(!src){toast("Add a source and licence note first.");e.target.value="";return}
+for(const f of e.target.files)await put("sample",{id:uid(),cls:$("#ic").value,src,expl:$("#ie").value.trim(),name:f.name,blob:f});SM=await all("sample");imp();if(!E.cur)nq();toast("Imported")};
+$("#imp").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await del("sample",b.dataset.d);SM=SM.filter(s=>s.id!=b.dataset.d);imp();if(E.cur&&E.cur.id==b.dataset.d)nq()})};
+if(S.stars<LV[E.lv].need)E.lv=0;stats();lv();nq();imp()}
+/* quiz */
+let QZ=null;
+function quiz(){QZ=null;app.innerHTML=`<h1>Quiz</h1><p class="lead">Test your theory of heart sounds.</p><div class="card"><div class="form"><label>Number of questions<select id="qn"><option>10</option><option>15</option><option value="${BANK.length}">All (${BANK.length})</option></select></label><label><span><input type="checkbox" id="qt"> Countdown timer (1 minute per question)</span></label><button class="b" id="go">Start quiz</button></div></div>`;
+$("#go").onclick=()=>{const n=+$("#qn").value,timed=$("#qt").checked;QZ={qs:shuf(BANK).slice(0,n).map(b=>{const o=shuf(b.slice(2,6));return{t:b[0],q:b[1],o,a:o.indexOf(b[2]),e:b[6],r:-1}}),i:0,left:n*60,timed};cleanup=()=>QZ&&clearInterval(QZ.iv);
+if(timed)QZ.iv=setInterval(()=>{QZ.left--;tick();if(QZ.left<=0)finish()},1000);runQ()}}
+const tick=()=>{const t=$("#tq");if(t&&QZ)t.textContent=clock(Math.max(0,QZ.left))};
+function runQ(){const Q=QZ,q=Q.qs[Q.i],n=Q.qs.length,un=Q.qs.filter(x=>x.r<0).length;
+app.innerHTML=`<div class="row"><h1>Question ${Q.i+1} of ${n}</h1>${Q.timed?'<span class="pill" id="tq"></span>':""}</div><div class="bar"><i style="width:${(Q.i+1)/n*100}%"></i></div><div class="card"><p class="qt">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="opt ${q.r==j?"pick":""}" data-j="${j}"><b>${"ABCD"[j]}</b>${esc(o)}</button>`).join("")}</div><div>${Q.qs.map((x,k)=>`<button class="dot ${k==Q.i?"cur":""} ${x.r>=0?"done":""}" data-k="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("")}</div><div class="row"><button class="b g" id="pv" ${Q.i?"":"disabled"}>Previous</button><button class="b g" id="nx" ${Q.i<n-1?"":"disabled"}>Next</button><button class="b" id="sb">Submit${un?` (${un} unanswered)`:""}</button></div>`;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.r=+b.dataset.j;runQ()});app.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{Q.i=+b.dataset.k;runQ()});
+$("#pv").onclick=()=>{Q.i--;runQ()};$("#nx").onclick=()=>{Q.i++;runQ()};$("#sb").onclick=finish;tick()}
+function finish(){const Q=QZ;if(!Q)return;clearInterval(Q.iv);const n=Q.qs.length,c=Q.qs.filter(x=>x.r==x.a).length,p=Math.round(c/n*100),cl=p>=90?"Excellent":p>=75?"Good":p>=60?"Satisfactory":"Needs improvement",tp={};
+Q.qs.forEach(x=>{const t=tp[x.t]||(tp[x.t]=[0,0]);t[1]++;if(x.r==x.a)t[0]++});const weak=Object.entries(tp).filter(([k,v])=>v[0]/v[1]<.7);
+S.quizzes.push({p,c,n,d:Date.now()});act(`Quiz: ${c}/${n} (${p}%)`);
+app.innerHTML=`<h1>Quiz results</h1><div class="tiles">${tiles([["Questions",n],["Correct",c],["Incorrect",n-c],["Score",p+"%"],["Rating",cl]])}</div><div class="card"><h3>Areas to improve</h3>${weak.length?weak.map(([k,v])=>`<div>${k}: ${v[0]} of ${v[1]} correct</div>`).join(""):"No weak areas. Well done."}</div><button class="b" id="rt">Retake with new questions</button><h3 style="margin-top:16px">Review</h3>${Q.qs.map((x,i)=>`<div class="card"><b>${i+1}. ${esc(x.q)}</b><p>Your answer: <b style="color:var(--${x.r==x.a?"ok":"bad"})">${x.r<0?"Unanswered":esc(x.o[x.r])}</b><br>Correct answer: <b>${esc(x.o[x.a])}</b></p><span class="m">${esc(x.e)}</span></div>`).join("")}`;
+S.quizzes=S.quizzes.slice(-20);save();QZ=null;$("#rt").onclick=quiz}
+/* progress */
+function prog(){const q=S.quizzes,acc=S.att?Math.round(S.cor/S.att*100):0,bd=[["First star",S.stars>=1],["10 stars",S.stars>=10],["25 stars",S.stars>=25],["50 stars",S.stars>=50],["Streak of 5",S.best>=5],["Quiz 90% or more",q.some(x=>x.p>=90)]];
+app.innerHTML=`<h1>Progress</h1><div class="tiles">${tiles([["Stars","★ "+S.stars],["Examine accuracy",acc+"%"],["Best streak",S.best],["Quizzes taken",q.length],["Study sessions",S.sessions]])}</div>
+<div class="card"><h3>Examine levels</h3>${LV.map((l,i)=>`<div>Level ${i+1}: ${l.n} <small>${l.d}</small> ${S.stars>=l.need?"Unlocked":"Locked, needs "+l.need+" stars"}<div class="bar"><i style="width:${Math.min(100,S.stars/Math.max(1,l.need)*100)}%"></i></div></div>`).join("")}</div>
+<div class="card"><h3>Accuracy by sound</h3>${Object.keys(S.byc).length?Object.entries(S.byc).map(([k,v])=>`<div>${esc(k)}: ${v[0]} of ${v[1]} (${Math.round(v[0]/v[1]*100)}%)</div>`).join(""):'<span class="m">Answer questions in Examine to see this.</span>'}</div>
+<div class="card"><h3>Badges</h3>${bd.map(([k,v])=>`<span class="pill" style="margin:3px;display:inline-block;${v?"background:var(--teal);color:#fff":""}">${v?"★ ":""}${k}</span>`).join("")}</div>
+<div class="card"><h3>Quiz history</h3>${q.length?q.slice(-10).reverse().map(x=>`<div>${new Date(x.d).toLocaleDateString()}: ${x.c}/${x.n} (${x.p}%)</div>`).join(""):'<span class="m">No quizzes yet.</span>'}</div>`}
+/* router */
+const V={dashboard:dash,study,examine:exam,quiz,recordings:recs,progress:prog};
+function go(){const n=(location.hash||"#dashboard").slice(1),v=V[n]?n:"dashboard";cleanup();cleanup=()=>{};players.splice(0).forEach(p=>p.pause());document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.n==v));V[v]();scrollTo(0,0)}
+addEventListener("hashchange",go);go();
+</script></body></html>
